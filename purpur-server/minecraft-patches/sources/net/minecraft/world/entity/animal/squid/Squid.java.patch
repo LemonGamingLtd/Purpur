@@ -30,7 +30,7 @@
          }
  
          if (this.isInWater()) {
-+            if (canFly()) setNoGravity(!this.isInWater()); // Purpur - Flying squids! Oh my!
++            if (canFly()) setNoGravity(!super.isInWater()); // Purpur - Flying squids! Oh my!
              if (this.tentacleMovement < Mth.PI) {
                  float tentacleScale = this.tentacleMovement / Mth.PI;
                  this.tentacleAngle = Mth.sin(tentacleScale * tentacleScale * Mth.PI) * Mth.PI * 0.25F;

@@ -5,16 +5,21 @@
      @VisibleForTesting
      public static void maybeTransferFluid(final BlockState state, final ServerLevel level, final BlockPos pos, final float randomValue) {
 -        if (!(randomValue > 0.17578125F)) {
-+        if (!(randomValue > level.purpurConfig.cauldronDripstoneWaterFillChance)) { // Purpur - Cauldron fill chances
++        if (!(randomValue > Math.max(level.purpurConfig.cauldronDripstoneWaterFillChance, level.purpurConfig.cauldronDripstoneLavaFillChance))) { // Purpur - Cauldron fill chances
              if (isStalactiteStartPos(state, level, pos)) {
                  Optional<PointedDripstoneBlock.FluidInfo> fluidInfoOpt = getFluidAboveStalactite(level, pos, state);
                  if (!fluidInfoOpt.isEmpty()) {
-@@ -78,7 +_,7 @@
+@@ -77,6 +_,13 @@
+                     if (fluidInfo.canFillCauldron()) {
                          Fluid fluid = fluidInfo.fluid;
                          OptionalDouble transferProbability = fluid.dripstoneTransferProbability();
++                        // Purpur start - Cauldron fill chances
++                        if (fluid == Fluids.WATER) {
++                            transferProbability = OptionalDouble.of(level.purpurConfig.cauldronDripstoneWaterFillChance);
++                        } else if (fluid == Fluids.LAVA) {
++                            transferProbability = OptionalDouble.of(level.purpurConfig.cauldronDripstoneLavaFillChance);
++                        }
++                        // Purpur end - Cauldron fill chances
                          if (!transferProbability.isEmpty()) {
--                            if (!(randomValue >= transferProbability.getAsDouble())) {
-+                            if (!(randomValue >= transferProbability.getAsDouble()) && (fluid != net.minecraft.world.level.material.Fluids.WATER || !(randomValue > level.purpurConfig.cauldronDripstoneWaterFillChance)) && (fluid != net.minecraft.world.level.material.Fluids.LAVA || !(randomValue > level.purpurConfig.cauldronDripstoneLavaFillChance))) { // Purpur - Cauldron fill chances
+                             if (!(randomValue >= transferProbability.getAsDouble())) {
                                  BlockPos stalactiteTipPos = findTip(state, level, pos, 11, false);
-                                 if (stalactiteTipPos != null) {
-                                     if (fluidInfo.sourceState.is(Blocks.MUD) && fluid == Fluids.WATER) {

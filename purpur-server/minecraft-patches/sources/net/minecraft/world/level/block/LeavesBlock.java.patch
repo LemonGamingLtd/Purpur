@@ -17,7 +17,7 @@
          BlockState newState = updateDistance(state, level, pos);
          if (newState != state) {
              level.setBlockAndUpdate(pos, newState);
-+            if (level.purpurConfig.leavesInstantDecay) checkDecay(state, level, pos, random); // Purpur - Instant leaves decay
++            if (level.purpurConfig.leavesInstantDecay) checkDecay(newState, level, pos, random); // Purpur - Instant leaves decay
          }
      }
  

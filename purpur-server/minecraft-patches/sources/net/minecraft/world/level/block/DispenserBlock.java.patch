@@ -1,0 +1,36 @@
+--- a/net/minecraft/world/level/block/DispenserBlock.java
++++ b/net/minecraft/world/level/block/DispenserBlock.java
+@@ -43,6 +_,25 @@
+     public static final EnumProperty<Direction> FACING = DirectionalBlock.FACING;
+     public static final BooleanProperty TRIGGERED = BlockStateProperties.TRIGGERED;
+     private static final int TRIGGER_DURATION = 4;
++    // Purpur start - Dispensers place anvils option
++    private static final DispenseBehavior PLACE_ANVIL_BEHAVIOR = new DispenseBehavior() {
++        @Override
++        public DispenseBehavior.DispenseResult execute(final BlockSource source, final ItemStack dispensed) {
++            Direction facing = source.state().getValue(DispenserBlock.FACING);
++            BlockPos pos = source.pos().relative(facing);
++            if (source.level().getBlockState(pos).isAir()) {
++                source.level().setBlockAndUpdate(pos, Blocks.ANVIL.defaultBlockState().setValue(AnvilBlock.FACING, facing.getAxis() == Direction.Axis.Y ? Direction.NORTH : facing.getClockWise()));
++                dispensed.shrink(1);
++            }
++            return DispenseBehavior.DispenseResult.success(dispensed);
++        }
++
++        @Override
++        public com.mojang.serialization.MapCodec<? extends DispenseBehavior> codec() {
++            throw new UnsupportedOperationException("Purpur anvil dispense behavior is not serializable");
++        }
++    };
++    // Purpur end - Dispensers place anvils option
+ 
+     protected DispenserBlock(final BlockBehaviour.Properties properties) {
+         super(properties);
+@@ -88,6 +_,7 @@
+         if (!itemStack.isItemEnabled(level.enabledFeatures())) {
+             return List.of(DropItemDispenseBehavior.INSTANCE);
+         }
++        if (level.purpurConfig.dispenserPlaceAnvils && itemStack.is(net.minecraft.world.item.Items.ANVIL)) return List.of(PLACE_ANVIL_BEHAVIOR); // Purpur - Dispensers place anvils option
+ 
+         Holder<List<DispenseBehavior>> behaviors = itemStack.get(DataComponents.DISPENSE_BEHAVIOR);
+         return behaviors != null ? behaviors.value() : List.of();

@@ -21,21 +21,19 @@
  
          CraftRegistry.setMinecraftRegistry(console.registryAccess());
  
-@@ -437,12 +_,14 @@
-         this.warningState = deprecatedVerbose == null ? WarningState.DEFAULT : deprecatedVerbose ? WarningState.ON : WarningState.OFF;
-         TicketType.PLUGIN_TYPE_TIMEOUT = config.chunkSystem.pluginLoadedChunkTimeout;
-         this.minimumAPI = ApiVersion.getOrCreateVersion(config.misc.minimumApi);
-+        org.purpurmc.purpur.PurpurConfig.init((File) console.options.valueOf("purpur-settings")); // Purpur - Purpur config files
-         for (final ServerLevel world : this.console.getAllLevels()) {
-             for (final SpawnCategory spawnCategory : SpawnCategory.values()) {
-                 if (CraftSpawnCategory.isValidForLimits(spawnCategory)) {
-                     final MobCategory category = CraftSpawnCategory.toNMS(spawnCategory);
-                     world.ticksPerSpawnCategory.put(spawnCategory, world.paperConfig().entities.spawning.ticksPerSpawn.getInt(category));
-                     world.getWorld().setSpawnLimit(spawnCategory, world.paperConfig().entities.spawning.spawnLimits.getInt(category));
-+                    world.purpurConfig.init(); // Purpur - Purpur config files
-                 }
-             }
+@@ -908,10 +_,12 @@
          }
+ 
+         this.console.paperConfigurations.reloadConfigs(this.console);
++        org.purpurmc.purpur.PurpurConfig.init((File) console.options.valueOf("purpur-settings")); // Purpur - Purpur config files
+         this.applyPaperConfiguration();
+         for (ServerLevel world : this.console.getAllLevels()) {
+             // world.serverLevelData.setDifficulty(config.difficulty); // Paper - per level difficulty
+             world.setSpawnSettings(world.isSpawningMonsters()); // Paper - per level difficulty (from MinecraftServer#setDifficulty(ServerLevel, Difficulty, boolean))
++            world.purpurConfig.init(); // Purpur - Purpur config files
+         }
+ 
+         Plugin[] pluginClone = pluginManager.getPlugins().clone(); // Paper
 @@ -928,6 +_,7 @@
          this.reloadData();
          io.papermc.paper.command.PaperCommands.registerCommands(this.console); // Paper
@@ -89,6 +87,25 @@
      @Override
      public boolean addRecipes(Iterable<Recipe> recipes) {
          org.spigotmc.AsyncCatcher.catchOp("Recipes Add");
+@@ -2629,6 +_,18 @@
+ 
+     private final org.bukkit.Server.Spigot spigot = new org.bukkit.Server.Spigot() {
+ 
++        // Purpur start - Purpur config files
++        @Override
++        public YamlConfiguration getPurpurConfig() {
++            return org.purpurmc.purpur.PurpurConfig.config;
++        }
++
++        @Override
++        public java.util.Properties getServerProperties() {
++            return getProperties().properties;
++        }
++        // Purpur end - Purpur config files
++
+         @Override
+         public void restart() {
+             CraftServer.this.restart();
 @@ -2869,4 +_,19 @@
      public String getContact() {
          return this.console.statusContactDetails();

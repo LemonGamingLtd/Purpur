@@ -1,0 +1,11 @@
+--- a/net/minecraft/core/dispenser/EquipDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/EquipDispenseBehavior.java
+@@ -26,7 +_,7 @@
+         }
+ 
+         LivingEntity target = entities.getFirst();
+-        EquipmentSlot slot = target.getEquipmentSlotForItem(dispensed);
++        EquipmentSlot slot = source.level().purpurConfig.dispenserApplyCursedArmor ? target.getEquipmentSlotForItem(dispensed) : target.getEquipmentSlotForDispenserItem(dispensed); if (slot == null) return DispenseBehavior.DispenseResult.failure(); // Purpur - Dispenser curse of binding protection
+         ItemStack equip = dispensed.copyWithCount(1); // Paper - shrink below and single item in event
+         // CraftBukkit start
+         net.minecraft.world.level.Level world = source.level();

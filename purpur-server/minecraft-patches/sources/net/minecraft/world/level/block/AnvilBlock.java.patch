@@ -7,8 +7,8 @@
 +    // Purpur start - Anvil repair/damage options
 +    @Override
 +    protected net.minecraft.world.InteractionResult useItemOn(final net.minecraft.world.item.ItemStack stack, final BlockState state, final Level world, final BlockPos pos, final Player player, final net.minecraft.world.InteractionHand hand, final BlockHitResult hit) {
-+        net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent> hitSound = state.getSounds(world).hitSound().get();
-+        net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent> placeSound = state.getSounds(world).placeSound().get();
++        net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent> hitSound = net.minecraft.sounds.SoundEvents.ANVIL.hitSound().orElseThrow();
++        net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent> placeSound = net.minecraft.sounds.SoundEvents.ANVIL.placeSound().orElseThrow();
 +        if (world.purpurConfig.anvilRepairIngotsAmount > 0 && stack.is(net.minecraft.world.item.Items.IRON_INGOT)) {
 +            if (stack.getCount() < world.purpurConfig.anvilRepairIngotsAmount) {
 +                // not enough iron ingots, play "error" sound and consume
