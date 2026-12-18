@@ -6,7 +6,7 @@ Subject: [PATCH] API for any mob to burn daylight
 Co-authored by: Encode42 <me@encode42.dev>
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java b/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
-index 6ef76828a568cc514a631538488828f36d570d4d..460f0af94c2c0ae68918f5f178c2245c49028525 100644
+index 5f05238fed86e1a1ddfbba6ddb48cb5550580234..be63304b8bdb9ca93ad3702796cdf4f3ee4d1e2f 100644
 --- a/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
 +++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
 @@ -143,6 +143,13 @@ public abstract class CraftEntity implements org.bukkit.entity.Entity {
