@@ -199,7 +199,7 @@
  idea {
      module {
          generatedSourceDirs.add(generatedDir.toFile())
-@@ -308,7 +_,7 @@
+@@ -309,7 +_,7 @@
      mainClass.set(null as String?)
  }
  
@@ -208,7 +208,7 @@
      project("paper")
      versionFamily(paperweight.minecraftVersion.map { it.split(".", "-").takeWhile { part -> part.toIntOrNull() != null }.take(2).joinToString(".") })
      version(paperweight.minecraftVersion)
-@@ -323,4 +_,47 @@
+@@ -324,4 +_,47 @@
              }
          }
      }
